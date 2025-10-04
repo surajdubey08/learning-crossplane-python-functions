@@ -1,0 +1,10 @@
+apiVersion: pkg.crossplane.io/v1beta1
+kind: Function
+metadata:
+  name: function-database
+spec:
+  # For local testing, use local image
+  # For production, use registry URL:
+  # package: xpkg.upbound.io/myorg/function-database:v1.0.0
+  package: function-database:v1.0.0
+

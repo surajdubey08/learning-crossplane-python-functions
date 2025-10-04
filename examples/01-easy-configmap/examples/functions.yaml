@@ -1,0 +1,10 @@
+apiVersion: pkg.crossplane.io/v1beta1
+kind: Function
+metadata:
+  name: function-configmap
+spec:
+  # For local testing, use a local image
+  # For production, use a registry URL like:
+  # package: xpkg.upbound.io/myorg/function-configmap:v1.0.0
+  package: function-configmap:v1.0.0
+

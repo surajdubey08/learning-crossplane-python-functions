@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "function-database"
+version = "0.1.0"
+description = "A Crossplane function for multi-cloud database deployment"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "crossplane-function-sdk-python",
+    "click",
+]
+
+[project.optional-dependencies]
+test = [
+    "coverage[toml]",
+    "pytest",
+    "pytest-cov",
+    "pytest-mock",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["function"]
+
+[tool.hatch.envs.default]
+features = ["test"]
+
+[tool.hatch.envs.default.scripts]
+test = "pytest {args:tests}"
+test-cov = "pytest --cov=function {args:tests}"
+test-cov-html = "pytest --cov=function --cov-report=html {args:tests}"
+
+[[tool.hatch.envs.test.matrix]]
+python = ["3.11", "3.12"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --strict-markers"
+
+[tool.coverage.run]
+source = ["function"]
+omit = ["*/tests/*"]
+

@@ -1,0 +1,45 @@
+apiVersion: meta.pkg.crossplane.io/v1alpha1
+kind: Function
+metadata:
+  name: function-k8s-platform
+  annotations:
+    meta.crossplane.io/maintainer: Crossplane Community
+    meta.crossplane.io/source: github.com/crossplane/function-k8s-platform
+    meta.crossplane.io/license: Apache-2.0
+    meta.crossplane.io/description: |
+      A Kubernetes application platform function that generates complete K8s platforms
+      with RBAC, networking, monitoring, and security configurations.
+    meta.crossplane.io/readme: |
+      # Kubernetes Application Platform Function
+
+      This function creates complete Kubernetes application platforms with:
+      - Namespace with ResourceQuota and LimitRange
+      - RBAC (ServiceAccount, Role, RoleBinding)
+      - Deployment with best practices
+      - Service and optional Ingress
+      - NetworkPolicy for security
+      - PodDisruptionBudget for availability
+      - Optional HorizontalPodAutoscaler
+      - Optional ServiceMonitor for Prometheus
+
+      ## Example Usage
+
+      ```yaml
+      apiVersion: platform.example.com/v1alpha1
+      kind: XKubernetesPlatform
+      metadata:
+        name: myapp
+      spec:
+        applicationName: myapp
+        namespace: myapp-prod
+        image: myapp:v1.0.0
+        replicas: 3
+        ingress:
+          enabled: true
+          host: myapp.example.com
+      ```
+
+      Creates 10-15 Kubernetes resources for a complete application platform.
+spec:
+  # No specific crossplane version requirements
+

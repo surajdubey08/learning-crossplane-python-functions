@@ -1,0 +1,46 @@
+apiVersion: database.example.com/v1alpha1
+kind: XDatabase
+metadata:
+  name: production-db-aws
+spec:
+  # Provider configuration
+  provider: aws
+  region: us-east-1
+  
+  # Database engine
+  engine: postgresql
+  engineVersion: "15.3"
+  instanceClass: db.r6g.xlarge
+  
+  # Storage configuration
+  storage:
+    size: 500  # GB
+    type: gp3
+    encrypted: true
+  
+  # Networking configuration
+  networking:
+    publiclyAccessible: false
+  
+  # Backup configuration
+  backup:
+    enabled: true
+    retentionDays: 30
+  
+  # Monitoring configuration
+  monitoring:
+    enabled: true
+    alertEmail: dba-team@company.com
+  
+  # Secret references
+  secrets:
+    masterPasswordSecretRef: prod-db-master-password
+  
+  # Tags
+  tags:
+    Environment: production
+    Team: platform
+    CostCenter: engineering
+    ManagedBy: crossplane
+    Application: core-services
+

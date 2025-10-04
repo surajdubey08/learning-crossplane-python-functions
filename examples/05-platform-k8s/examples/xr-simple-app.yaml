@@ -1,0 +1,63 @@
+apiVersion: platform.example.com/v1alpha1
+kind: XKubernetesPlatform
+metadata:
+  name: myapp-platform
+spec:
+  # Application configuration
+  applicationName: myapp
+  namespace: myapp-prod
+  
+  # Container configuration
+  image: myregistry/myapp:v1.2.3
+  replicas: 3
+  
+  # Resource requirements
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  
+  # Service configuration
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 8080
+  
+  # Ingress configuration
+  ingress:
+    enabled: true
+    host: myapp.example.com
+    tls:
+      enabled: true
+      secretName: myapp-tls
+  
+  # Auto-scaling configuration
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+    targetCPUUtilization: 70
+  
+  # Monitoring configuration
+  monitoring:
+    enabled: true
+    port: 8080
+    path: /metrics
+  
+  # Security configuration
+  security:
+    networkPolicy: true
+    runAsNonRoot: true
+  
+  # Resource quota
+  resourceQuota:
+    requestsCpu: "10"
+    requestsMemory: "20Gi"
+    limitsCpu: "20"
+    limitsMemory: "40Gi"
+    pvcs: 10
+    pods: 50
+

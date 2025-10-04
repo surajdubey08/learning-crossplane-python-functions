@@ -1,0 +1,21 @@
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: configmap-generator
+  labels:
+    provider: kubernetes
+spec:
+  compositeTypeRef:
+    apiVersion: example.com/v1alpha1
+    kind: XConfig
+  
+  # Use Pipeline mode to enable functions
+  mode: Pipeline
+  
+  pipeline:
+  - step: generate-configmap
+    functionRef:
+      name: function-configmap
+    # No input needed for this simple function
+    # It reads everything from the XR spec
+

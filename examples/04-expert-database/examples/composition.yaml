@@ -1,0 +1,22 @@
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: database-multi-cloud
+  labels:
+    provider: multi-cloud
+    type: database
+spec:
+  compositeTypeRef:
+    apiVersion: database.example.com/v1alpha1
+    kind: XDatabase
+  
+  # Use Pipeline mode to enable functions
+  mode: Pipeline
+  
+  pipeline:
+  - step: create-database
+    functionRef:
+      name: function-database
+    # Function reads everything from XR spec
+    # No additional input needed
+

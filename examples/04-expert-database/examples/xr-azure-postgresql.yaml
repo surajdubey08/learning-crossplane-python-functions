@@ -1,0 +1,54 @@
+apiVersion: database.example.com/v1alpha1
+kind: XDatabase
+metadata:
+  name: production-db-azure
+spec:
+  # Provider configuration
+  provider: azure
+  location: eastus
+  
+  # Database engine
+  engine: postgresql
+  engineVersion: "15"
+  
+  # SKU configuration (Azure-specific)
+  sku:
+    tier: GeneralPurpose
+    name: Standard_D4s_v3
+  
+  # Storage configuration
+  storage:
+    size: 512  # GB
+    autoGrow: true
+  
+  # Backup configuration
+  backup:
+    enabled: true
+    retentionDays: 35
+    geoRedundant: true
+  
+  # High availability
+  highAvailability:
+    enabled: true
+    mode: ZoneRedundant
+  
+  # Monitoring configuration
+  monitoring:
+    enabled: true
+    diagnosticsEnabled: true
+    metricsEnabled: true
+    alertEmail: dba-team@company.com
+  
+  # Secret references
+  secrets:
+    masterPasswordSecretRef: azure-db-master-password
+    keyVaultId: /subscriptions/xxx/resourceGroups/prod/providers/Microsoft.KeyVault/vaults/prod-kv
+  
+  # Tags
+  tags:
+    Environment: production
+    Team: platform
+    CostCenter: engineering
+    ManagedBy: crossplane
+    Cloud: azure
+

@@ -1,0 +1,34 @@
+apiVersion: meta.pkg.crossplane.io/v1alpha1
+kind: Function
+metadata:
+  name: function-configmap
+  annotations:
+    meta.crossplane.io/maintainer: Crossplane Community
+    meta.crossplane.io/source: github.com/crossplane/function-configmap
+    meta.crossplane.io/license: Apache-2.0
+    meta.crossplane.io/description: |
+      A simple Crossplane function that creates Kubernetes ConfigMaps based on XR spec.
+      Perfect for beginners learning how to write Crossplane functions.
+    meta.crossplane.io/readme: |
+      # ConfigMap Generator Function
+
+      This function creates a Kubernetes ConfigMap from the XR spec.
+
+      ## Example Usage
+
+      ```yaml
+      apiVersion: example.com/v1alpha1
+      kind: XConfig
+      metadata:
+        name: my-config
+      spec:
+        configName: app-config
+        data:
+          DATABASE_URL: postgres://db:5432/app
+          API_KEY: secret123
+      ```
+
+      The function will create a ConfigMap named `app-config` with the provided data.
+spec:
+  # No specific crossplane version requirements
+

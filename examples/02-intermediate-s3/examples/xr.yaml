@@ -1,0 +1,52 @@
+apiVersion: example.com/v1alpha1
+kind: XS3Bucket
+metadata:
+  name: company-data-bucket
+spec:
+  # Required: Bucket name
+  bucketName: company-prod-data-2024
+  
+  # Required: AWS region
+  region: us-east-1
+  
+  # Enable versioning for data protection
+  versioning: true
+  
+  # Block all public access (recommended for production)
+  blockPublicAccess: true
+  
+  # Lifecycle rules for cost optimization
+  lifecycleRules:
+  - name: archive-old-data
+    transitionDays: 90
+    storageClass: GLACIER
+  - name: delete-very-old-data
+    expirationDays: 365
+  
+  # Bucket policy (allows specific IAM role)
+  policy: |
+    {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "AllowAppRole",
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::123456789012:role/app-role"
+          },
+          "Action": [
+            "s3:GetObject",
+            "s3:PutObject"
+          ],
+          "Resource": "arn:aws:s3:::company-prod-data-2024/*"
+        }
+      ]
+    }
+  
+  # Tags for resource management
+  tags:
+    Environment: production
+    Team: platform
+    CostCenter: engineering
+    ManagedBy: crossplane
+

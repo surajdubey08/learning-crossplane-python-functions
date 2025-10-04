@@ -1,0 +1,27 @@
+apiVersion: example.com/v1alpha1
+kind: XConfig
+metadata:
+  name: my-app-config
+spec:
+  # Name of the ConfigMap to create
+  configName: production-config
+  
+  # Data to store in the ConfigMap
+  data:
+    # Database configuration
+    DATABASE_URL: "postgres://db.example.com:5432/myapp"
+    DATABASE_MAX_CONNECTIONS: "100"
+    
+    # API configuration
+    API_KEY: "super-secret-key-change-me"
+    API_TIMEOUT: "30"
+    
+    # Application settings
+    LOG_LEVEL: "info"
+    ENVIRONMENT: "production"
+    
+    # Feature flags
+    FEATURE_NEW_UI: "true"
+    FEATURE_DARK_MODE: "true"
+    FEATURE_ANALYTICS: "false"
+

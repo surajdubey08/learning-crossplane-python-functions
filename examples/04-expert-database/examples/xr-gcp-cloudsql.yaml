@@ -1,0 +1,66 @@
+apiVersion: database.example.com/v1alpha1
+kind: XDatabase
+metadata:
+  name: production-db-gcp
+spec:
+  # Provider configuration
+  provider: gcp
+  region: us-central1
+  
+  # Database engine
+  engine: postgresql
+  engineVersion: "15"
+  instanceClass: db-custom-4-16384  # 4 vCPUs, 16GB RAM
+  
+  # Storage configuration
+  storage:
+    size: 500  # GB
+    type: PD_SSD
+  
+  # Networking configuration
+  networking:
+    publiclyAccessible: false
+    privateIpEnabled: true
+    vpcId: projects/my-project/global/networks/prod-vpc
+  
+  # Backup configuration
+  backup:
+    enabled: true
+    retentionDays: 30
+    startTime: "03:00"
+    pointInTimeRecoveryEnabled: true
+  
+  # High availability
+  highAvailability:
+    enabled: true
+    type: REGIONAL
+  
+  # Maintenance configuration
+  maintenance:
+    preferredWindow: "sun:04:00-sun:05:00"
+    autoMinorVersionUpgrade: true
+  
+  # Monitoring configuration
+  monitoring:
+    enabled: true
+    alertEmail: dba-team@company.com
+  
+  # Secrets
+  secrets:
+    masterPasswordSecretRef: gcp-db-master-password
+  
+  # Database flags (GCP-specific)
+  databaseFlags:
+  - name: max_connections
+    value: "200"
+  - name: shared_buffers
+    value: "4GB"
+  
+  # Tags/Labels
+  tags:
+    environment: production
+    team: platform
+    cost-center: engineering
+    managed-by: crossplane
+    cloud: gcp
+

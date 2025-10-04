@@ -1,0 +1,36 @@
+apiVersion: example.com/v1alpha1
+kind: XVPC
+metadata:
+  name: production-vpc
+spec:
+  # VPC Configuration
+  vpcName: prod-vpc
+  vpcCidr: 10.0.0.0/16
+  region: us-east-1
+  
+  # Availability Zones - will create subnets in each
+  availabilityZones:
+  - us-east-1a
+  - us-east-1b
+  - us-east-1c
+  
+  # Number of subnets (one per AZ)
+  publicSubnetCount: 3
+  privateSubnetCount: 3
+  
+  # NAT Gateway configuration
+  enableNatGateway: true
+  singleNatGateway: false  # false = high availability (one NAT per AZ)
+  
+  # DNS settings
+  enableDnsSupport: true
+  enableDnsHostnames: true
+  
+  # Tags applied to all resources
+  tags:
+    Environment: production
+    ManagedBy: crossplane
+    Team: platform
+    Project: infrastructure
+    CostCenter: engineering
+

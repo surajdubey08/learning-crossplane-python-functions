@@ -1,0 +1,43 @@
+apiVersion: meta.pkg.crossplane.io/v1alpha1
+kind: Function
+metadata:
+  name: function-database
+  annotations:
+    meta.crossplane.io/maintainer: Crossplane Community
+    meta.crossplane.io/source: github.com/crossplane/function-database
+    meta.crossplane.io/license: Apache-2.0
+    meta.crossplane.io/description: |
+      A multi-cloud database platform function that supports AWS RDS, Azure PostgreSQL, 
+      and GCP Cloud SQL with advanced features like monitoring, backup, and secret management.
+    meta.crossplane.io/readme: |
+      # Multi-Cloud Database Function
+
+      This function creates managed databases across AWS, Azure, and GCP with:
+      - Automatic provider selection
+      - Secret management
+      - Monitoring and alerting
+      - Backup configuration
+      - High availability options
+
+      ## Example Usage
+
+      ```yaml
+      apiVersion: database.example.com/v1alpha1
+      kind: XDatabase
+      metadata:
+        name: my-database
+      spec:
+        provider: aws
+        region: us-east-1
+        engine: postgresql
+        engineVersion: "15.3"
+        instanceClass: db.t3.medium
+        storage:
+          size: 100
+          encrypted: true
+      ```
+
+      Supports AWS RDS, Azure Database for PostgreSQL, and GCP Cloud SQL.
+spec:
+  # No specific crossplane version requirements
+
